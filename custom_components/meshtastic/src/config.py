@@ -1,7 +1,7 @@
 from homeassistant.const import Platform
 
 
-UPDATE_INTERVAL = 5
+UPDATE_INTERVAL = 30
 
 # A list of the platforms you're using, in order they should be loaded
 # A list is here: https://developers.home-assistant.io/docs/core/entity

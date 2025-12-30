@@ -1,22 +1,22 @@
-"""Example integration using DataUpdateCoordinator."""
+"""Meshtastic integration using DataUpdateCoordinator."""
 
 import logging
 from typing import Any
 
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .devices import HACSTemplateDevice
+from .devices import MeshtasticApi
 
 _LOGGER = logging.getLogger(__name__)
 
 
-class HACSTemplateCoordinator(DataUpdateCoordinator):
-    """My custom coordinator.
+class MeshtasticCoordinator(DataUpdateCoordinator):
+    """Meshtastic data coordinator.
 
     https://developers.home-assistant.io/docs/integration_fetching_data/#coordinated-single-api-poll-for-data-for-all-entities
     """
 
-    def __init__(self, *args, connection: HACSTemplateDevice, **kwargs) -> None:
+    def __init__(self, *args, connection: MeshtasticApi, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         self._connection = connection
 
@@ -29,14 +29,9 @@ class HACSTemplateCoordinator(DataUpdateCoordinator):
 
         try:
             # TODO First fetch the data from your device using the connection
-            data: dict[str, Any] = self._connection.poll()
-            # TODO then validate it
-            ...
+            data: dict[str, Any] = await self._connection.poll()
         except Exception as e:
             raise UpdateFailed(e) from e
-
-        # TODO If needed, pre-process the data to lookup tables
-        # so entities can quickly look up their data.
 
         # If everything is good, return the data so it can be sent to the entities
         return data

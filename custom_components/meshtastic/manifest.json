@@ -1,8 +1,8 @@
 {
-  "domain": "homeassistant_template",
-  "name": "Homeassistant Template",
-  "version": "0.0.1",
-  "codeowners": ["alangibson"],
+  "domain": "meshtastic",
+  "name": "Meshtastic",
+  "version": "0.1.0",
+  "codeowners": [],
   "documentation": "",
   "iot_class": "local_polling",
   "integration_type": "device",
