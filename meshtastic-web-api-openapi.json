@@ -1,0 +1,745 @@
+{
+  "components": {
+    "responses": {
+      "MaskError": {
+        "description": "When any error occurs on mask"
+      },
+      "ParseError": {
+        "description": "When a mask can't be parsed"
+      }
+    },
+    "schemas": {
+      "AbstractConfig": {
+        "properties": {
+          "*": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "Canned_Message_Config": {
+        "properties": {
+          "messages": {
+            "description": "Predefined messages for canned message module separated by '|' characters.",
+            "example": "My new message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "type": "object"
+      },
+      "Config": {
+        "properties": {
+          "channelUrl": {
+            "type": "string"
+          },
+          "channel_url": {
+            "type": "string"
+          },
+          "config": {
+            "$ref": "#/components/schemas/AbstractConfig"
+          },
+          "location": {
+            "$ref": "#/components/schemas/Location"
+          },
+          "module_config": {
+            "$ref": "#/components/schemas/AbstractConfig"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "ownerShort": {
+            "type": "string"
+          },
+          "owner_short": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Device_Metrics": {
+        "properties": {
+          "airUtilTx": {
+            "description": "I'm not quite sure.",
+            "example": 3.154972,
+            "type": "number"
+          },
+          "batteryLevel": {
+            "description": "The battery level of the device.",
+            "example": 77,
+            "type": "integer"
+          },
+          "channelUtilization": {
+            "description": "Current channel utilization.",
+            "example": 5.4733334,
+            "type": "number"
+          },
+          "voltage": {
+            "description": "The current voltage of the device.",
+            "example": 4.159,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "From_Mattermost": {
+        "properties": {
+          "channel_id": {
+            "description": "Mattermost Channel ID",
+            "example": "hawos4dqtby53pd64o4a4cmeoo",
+            "type": "string"
+          },
+          "channel_name": {
+            "description": "Mattermost Channel Name",
+            "example": "town-square",
+            "type": "string"
+          },
+          "post_id": {
+            "description": "Mattermost Post ID",
+            "example": "axdygg1957njfe5pu38saikdho",
+            "type": "string"
+          },
+          "team_domain": {
+            "description": "Mattermost Team Name",
+            "example": "someteam",
+            "type": "string"
+          },
+          "team_id": {
+            "description": "Mattermost Team ID",
+            "example": "kwoknj9nwpypzgzy78wkw516qe",
+            "type": "string"
+          },
+          "text": {
+            "description": "Text to send to Meshtastic",
+            "example": "some+text+here",
+            "type": "string"
+          },
+          "timestamp": {
+            "description": "Mattermost timestamp for message",
+            "example": 1445532266,
+            "type": "integer"
+          },
+          "token": {
+            "description": "Mattermost token, changes per deployment",
+            "example": "zmigewsanbbsdf59xnmduzypjc",
+            "type": "string"
+          },
+          "trigger_word": {
+            "description": "Trigger word that activated the webhook",
+            "example": "some",
+            "type": "string"
+          },
+          "user_id": {
+            "description": "Mattermost User ID",
+            "example": "rnina9994bde8mua79zqcg5hmo",
+            "type": "string"
+          },
+          "user_name": {
+            "description": "Mattermost Usernam",
+            "example": "somename",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "token",
+          "user_name"
+        ],
+        "type": "object"
+      },
+      "Location": {
+        "properties": {
+          "alt": {
+            "type": "integer"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lon": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "Node_Info": {
+        "properties": {
+          "deviceMetrics": {
+            "$ref": "#/components/schemas/Device_Metrics"
+          },
+          "lastHeard": {
+            "description": "Time the node was last heard, as seconds since epoch.",
+            "example": 1671952630,
+            "type": "integer"
+          },
+          "num": {
+            "description": "Serial number of the device.",
+            "example": 1439136840,
+            "type": "integer"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "type": "object"
+      },
+      "Port": {
+        "properties": {
+          "port": {
+            "example": "COM4, /dev/ttyUSB0, etc.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Position": {
+        "properties": {
+          "altitude": {
+            "description": "Altitude of the node.",
+            "example": 327,
+            "type": "integer"
+          },
+          "latitude": {
+            "description": "Latitude of the node, in decimal degrees.",
+            "example": 33.5415,
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Longitude of the node, in decimal degrees.",
+            "example": 112.3755,
+            "type": "number"
+          },
+          "sender": {
+            "description": "Node that the position is for.",
+            "example": "!55c77c48",
+            "type": "string"
+          },
+          "target": {
+            "description": "Who the position update was intended for, often '^all'.",
+            "example": "^all",
+            "type": "string"
+          },
+          "timestamp": {
+            "description": "ISO8601 formatted datetime",
+            "example": "2022-12-23T14:51:15.784133",
+            "format": "date-time",
+            "type": "string"
+          },
+          "uuid": {
+            "description": "Interal UUID of the record.",
+            "example": 111234,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Recieved_Message": {
+        "properties": {
+          "channel": {
+            "description": "The channel index",
+            "example": "0",
+            "type": "integer"
+          },
+          "sender": {
+            "description": "The ID of the sender",
+            "example": "!9388f81c",
+            "type": "string"
+          },
+          "target": {
+            "description": "Intended target of the message",
+            "example": "^all",
+            "type": "string"
+          },
+          "text": {
+            "description": "The content of the message",
+            "example": "Hello world!",
+            "type": "string"
+          },
+          "timestamp": {
+            "description": "ISO8601 formatted datetime",
+            "example": "2022-12-23T14:51:15.784133",
+            "format": "date-time",
+            "type": "string"
+          },
+          "uuid": {
+            "description": "Interal database UUID",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Sent_Message": {
+        "properties": {
+          "channelIndex": {
+            "default": 0,
+            "description": "The channel to send the message on",
+            "type": "integer"
+          },
+          "destinationId": {
+            "default": "^all",
+            "description": "Where to send this message",
+            "type": "string"
+          },
+          "text": {
+            "description": "The text to send",
+            "example": "Hello world!",
+            "type": "string"
+          },
+          "wantAck": {
+            "default": true,
+            "description": "If you want the message sent in a reliable manner (with retries and ack/nak provided for delivery)",
+            "type": "boolean"
+          },
+          "wantResponse": {
+            "default": false,
+            "description": "If you want the service on the other side to send an application layer response",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "User": {
+        "properties": {
+          "hwModel": {
+            "description": "predefined hardware model of th device.",
+            "example": "TBEAM",
+            "type": "string"
+          },
+          "id": {
+            "description": "Predefined ID for the device.",
+            "example": "!55c77c48",
+            "type": "string"
+          },
+          "longName": {
+            "description": "User defined long name of the device.",
+            "example": "Meshtastic Device 1",
+            "type": "string"
+          },
+          "macaddr": {
+            "description": "Predfined mac address for th device.",
+            "example": "lLVVx3xI",
+            "type": "string"
+          },
+          "shortName": {
+            "description": "User defined short name of the device.",
+            "example": "MD1",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "A web interface for interacting with a Meshtastic node over serial connection.",
+    "license": {
+      "name": "GNU GENERAL PUBLIC LICENSE",
+      "url": "https://github.com/bmswens/Meshtastic-REST-API/blob/main/LICENSE"
+    },
+    "title": "Meshtastic Web API",
+    "version": "0.1"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/canned-message-module-config": {
+      "get": {
+        "description": "Get the current canned message",
+        "operationId": "get_canned_message",
+        "parameters": [
+          {
+            "description": "An optional fields mask",
+            "in": "header",
+            "name": "X-Fields",
+            "schema": {
+              "format": "mask",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Canned_Message_Config"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Canned Message Module Config"
+        ]
+      },
+      "post": {
+        "description": "Update the current canned message",
+        "operationId": "post_canned_message",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Canned_Message_Config"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Canned Message Module Config"
+        ]
+      }
+    },
+    "/local-config": {
+      "get": {
+        "description": "Returns the configuration of the node connected via serial.",
+        "operationId": "get_local_config",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Local Config"
+        ]
+      },
+      "post": {
+        "description": "Update the current configuration",
+        "operationId": "post_local_config",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Config"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Local Config"
+        ]
+      }
+    },
+    "/mattermost": {
+      "post": {
+        "description": "Send a message from Mattermost to Meshtastic",
+        "operationId": "post_mattermost_message",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/From_Mattermost"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Mattermost"
+        ]
+      }
+    },
+    "/messages": {
+      "get": {
+        "description": "Get messages stored in the database",
+        "operationId": "get_text_message",
+        "parameters": [
+          {
+            "description": "Limit how many messages to output",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Shows only direct messages",
+            "in": "query",
+            "name": "dm",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "An optional fields mask",
+            "in": "header",
+            "name": "X-Fields",
+            "schema": {
+              "format": "mask",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recieved_Message"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Messages"
+        ]
+      },
+      "post": {
+        "description": "Send a message on a channel, defaults to primary channel",
+        "operationId": "post_text_message",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sent_Message"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Messages"
+        ]
+      }
+    },
+    "/node-info": {
+      "get": {
+        "description": "Returns all the known nodes as list.",
+        "operationId": "get_node_info",
+        "parameters": [
+          {
+            "description": "An optional fields mask",
+            "in": "header",
+            "name": "X-Fields",
+            "schema": {
+              "format": "mask",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node_Info"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Node Info"
+        ]
+      }
+    },
+    "/node-info/{node}": {
+      "get": {
+        "description": "Returns info of a node in JSON format.",
+        "operationId": "get_single_node_info",
+        "parameters": [
+          {
+            "description": "The Node ID, Long Name, Short Name, or MAC Address.",
+            "in": "path",
+            "name": "node",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "An optional fields mask",
+            "in": "header",
+            "name": "X-Fields",
+            "schema": {
+              "format": "mask",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node_Info"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "404": {
+            "description": "Node not found"
+          }
+        },
+        "tags": [
+          "Node Info"
+        ]
+      }
+    },
+    "/positions": {
+      "get": {
+        "description": "Get position entries from the database, most recent first.",
+        "operationId": "get_positions",
+        "parameters": [
+          {
+            "description": "An optional fields mask",
+            "in": "header",
+            "name": "X-Fields",
+            "schema": {
+              "format": "mask",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Position"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Positions"
+        ]
+      }
+    },
+    "/positions/{node}": {
+      "get": {
+        "description": "Get the positions of a single node, by name, ID, etc.",
+        "operationId": "get_node_position",
+        "parameters": [
+          {
+            "description": "An optional fields mask",
+            "in": "header",
+            "name": "X-Fields",
+            "schema": {
+              "format": "mask",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Position"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Positions"
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "node",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/serial-port": {
+      "get": {
+        "description": "Returns JSON containing the port the device is connected on.",
+        "operationId": "get_port",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Port"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "tags": [
+          "Serial Port"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "//bmswens.github.io/Meshtastic-Web-API/"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Information about the node(s)",
+      "name": "Node Info"
+    },
+    {
+      "description": "Config operations",
+      "name": "Local Config"
+    },
+    {
+      "description": "Information about the serial connection",
+      "name": "Serial Port"
+    },
+    {
+      "description": "Sending and recieving text messages",
+      "name": "Messages"
+    },
+    {
+      "description": "Canned message module configuration.",
+      "name": "Canned Message Module Config"
+    },
+    {
+      "description": "Get information about the positions of nodes.",
+      "name": "Positions"
+    },
+    {
+      "description": "Extend Mattermost messages to Meshtastic.",
+      "name": "Mattermost"
+    }
+  ]
+}

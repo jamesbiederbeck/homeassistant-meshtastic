@@ -1,0 +1,42 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Device with this id already configured"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_url": "Invalid URL"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "base_url": "Base URL"
+        },
+        "data_description": {
+          "base_url": "Meshtastic Web API base URL, e.g. http://localhost:8000"
+        }
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "...": "..."
+    },
+    "step": {
+      "init": {
+        "title": "...",
+        "description": "...",
+        "data": {
+          "...": "..."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "...": {
+        "...": "..."
+      }
+    }
+  }
+}
